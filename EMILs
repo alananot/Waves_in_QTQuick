@@ -1,0 +1,36 @@
+#define LEDC_PIN 13
+#define LEDC_PIN2 21
+#define PWM_INH 14
+#define LEDC_RESOLUTION 8 // Set resolution to 10 bits
+float multiplyfactor[4] = {0.075,0.075,0.075,0.075};
+void setup() {
+   Serial.begin(115200);   
+    ledcAttach(LEDC_PIN, 1000, LEDC_RESOLUTION);
+     pinMode(PWM_INH,OUTPUT);
+      digitalWrite(PWM_INH, HIGH);
+      ledcAttach(LEDC_PIN2, 5000, LEDC_RESOLUTION);
+         ledcWrite(LEDC_PIN, 0);
+   
+    ledcWrite(LEDC_PIN2, 0);
+}
+void loop() {
+  
+    /*for (int i=0; i<=3; i++){
+      int dutyCycle = (pow(2, LEDC_RESOLUTION) - 1) * multiplyfactor[i];
+      Serial.println(dutyCycle);
+      ledcWrite(LEDC_PIN, dutyCycle);
+      delay(1000);
+    }*/
+   ledcWrite(LEDC_PIN, 20);
+
+   //ledcWrite(LEDC_PIN, 0);
+   // delay(2000);
+     /*   for (int i=0; i<=3; i++){
+      int dutyCycle = (pow(2, LEDC_RESOLUTION) - 1) * multiplyfactor[i];
+      ledcWrite(LEDC_PIN2, dutyCycle);
+      delay(1000);
+    }
+
+    ledcWrite(LEDC_PIN2, 0);
+    delay(2000);*/
+}
